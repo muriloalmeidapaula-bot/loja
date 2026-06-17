@@ -1,0 +1,50 @@
+<?php
+    require "./db/conexao.php";
+
+    $sqlUsuario = "SELECT * FROM USUARIOS";
+    $usuarios = $conexao->query($sqlUsuario);
+
+    $sqlProduto = "SELECT * FROM PRODUTOS";
+    $produtos = $conexao->query($sqlProduto);
+
+    if($_POST){
+        $id_usuario = $_POST['id_usuario'];
+        $id_produto = $_POST['id_produto'];
+        $quantidade = $_POST['quantidade'];
+
+        $sqlPedido = "INSERT INTO PEDIDOS(id_usuario, id_produto, quantidade) VALUES ($id_usuario, $id_produto, $quantidade)";
+
+        $conexao->query($sqlPedido);
+    }
+?>
+
+<form method="POST">
+    <label>Cliente</label>
+    <select name="id_usuario">
+
+        <?php while($usuario = $usuarios->fetch_assoc()) { ?>
+            <option value="<?= $usuario['id_usuario'] ?>">
+                <?= $usuario['nome'] ?>
+            </option>
+        <?php } ?>
+
+    </select>
+    <br><br>
+    <label>Produto</label>
+    <select name="id_produto">
+
+        <?php while($produto = $produtos->fetch_assoc()) { ?>
+            <option value="<?= $produto['id_produto'] ?>">
+                <?= $produto['nome'] ?>
+            </option>
+        <?php } ?>
+
+    </select>
+    <br><br>
+    <label>Quantidade</label>
+    <input type="number" name="quantidade">
+    <br><br>
+    <button type="submit">
+        Cadastrar Pedido
+    </button>
+</form>
